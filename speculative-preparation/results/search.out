@@ -1,0 +1,64 @@
+03:33:39 B1_topk: best top_k(6,) train p95 1.665 mean 0.868
+03:33:44 B2_value_cost: best value_per_cost(0.45,) train p95 1.973 mean 0.933
+03:33:58 B3_deadline: best deadline_value(1.0, 0.1) train p95 1.893 mean 0.924
+03:33:58 B1_topk dev p95 1.813 mean 0.904
+03:33:59 B2_value_cost dev p95 2.064 mean 0.952
+03:33:59 B3_deadline dev p95 1.949 mean 0.935
+03:34:45 evolved gen 1 evals 84: best 1.831 p95 1.606 :: min((f["p"]*1.03),f["is_core"])
+03:34:59 evolved gen 2 evals 118: best 1.718 p95 1.484 :: ((f["p"]*min(1.0,(math.sqrt(abs(f["share"]))+f["elapsed"])))-0.12)
+03:35:08 evolved gen 3 evals 148: best 1.500 p95 1.279 :: ((f["p"]*f["is_core"])-0.12)
+03:35:16 evolved gen 4 evals 174: best 1.500 p95 1.279 :: ((f["p"]*f["is_core"])-0.12)
+03:35:30 evolved gen 5 evals 213: best 1.500 p95 1.279 :: ((f["p"]*f["is_core"])-0.12)
+03:35:57 evolved gen 6 evals 250: best 1.500 p95 1.279 :: ((f["p"]*f["is_core"])-0.12)
+03:36:17 evolved gen 7 evals 286: best 1.353 p95 1.132 :: (min((f["ent"]*f["p"]),f["is_core"])+f["p"])
+03:36:30 evolved gen 8 evals 319: best 1.353 p95 1.132 :: (min((f["ent"]*f["p"]),f["is_core"])+f["p"])
+03:36:49 evolved gen 9 evals 354: best 1.353 p95 1.132 :: (min((f["ent"]*f["p"]),f["is_core"])+f["p"])
+03:37:03 evolved gen 10 evals 391: best 1.353 p95 1.132 :: (min((f["ent"]*f["p"]),f["is_core"])+f["p"])
+03:37:18 evolved gen 11 evals 424: best 1.353 p95 1.132 :: (min((f["ent"]*f["p"]),f["is_core"])+f["p"])
+03:37:35 evolved gen 12 evals 459: best 1.353 p95 1.132 :: (min((f["ent"]*f["p"]),f["is_core"])+f["p"])
+03:37:53 evolved gen 13 evals 498: best 1.353 p95 1.132 :: (min((f["ent"]*f["p"]),f["is_core"])+f["p"])
+03:38:05 evolved gen 14 evals 537: best 1.333 p95 1.108 :: ((f["p"]*(f["is_core"]-min(f["p"],(f["share"]/(f["rem"] if abs(f["rem"])>1e-6 else 1e-6)))))+f["p"])
+03:38:14 evolved gen 15 evals 573: best 1.333 p95 1.108 :: ((f["p"]*(f["is_core"]-min(f["p"],(f["share"]/(f["rem"] if abs(f["rem"])>1e-6 else 1e-6)))))+f["p"])
+03:38:25 evolved gen 16 evals 613: best 1.333 p95 1.108 :: ((f["p"]*(f["is_core"]-min(f["p"],(f["share"]/(f["rem"] if abs(f["rem"])>1e-6 else 1e-6)))))+f["p"])
+03:38:32 evolved gen 17 evals 650: best 1.333 p95 1.108 :: ((f["p"]*(f["is_core"]-min(f["p"],(f["share"]/(f["rem"] if abs(f["rem"])>1e-6 else 1e-6)))))+f["p"])
+03:38:42 evolved gen 18 evals 689: best 1.333 p95 1.108 :: ((f["p"]*(f["is_core"]-min(f["p"],(f["share"]/(f["rem"] if abs(f["rem"])>1e-6 else 1e-6)))))+f["p"])
+03:38:51 evolved gen 19 evals 725: best 1.267 p95 1.021 :: ((f["p"]*(f["is_core"]-min(max(((-1.273)*min(f["rem"],f["slack"])),math.sqrt(abs((f["slack"]-f["elapsed"])))),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)
+03:38:59 evolved gen 20 evals 757: best 1.267 p95 1.021 :: ((f["p"]*(f["is_core"]-min(max(((-1.273)*min(f["rem"],f["slack"])),math.sqrt(abs((f["slack"]-f["elapsed"])))),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)
+03:39:10 evolved gen 21 evals 795: best 1.267 p95 1.021 :: ((f["p"]*(f["is_core"]-min(max(((-1.273)*min(f["rem"],f["slack"])),math.sqrt(abs((f["slack"]-f["elapsed"])))),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)
+03:39:21 evolved gen 22 evals 826: best 1.267 p95 1.021 :: ((f["p"]*(f["is_core"]-min(max(((-1.273)*min(f["rem"],f["slack"])),math.sqrt(abs((f["slack"]-f["elapsed"])))),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)
+03:39:29 evolved gen 23 evals 860: best 1.267 p95 1.021 :: ((f["p"]*(f["is_core"]-min(max(((-1.273)*min(f["rem"],f["slack"])),math.sqrt(abs((f["slack"]-f["elapsed"])))),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)
+03:39:38 evolved gen 24 evals 895: best 1.266 p95 1.026 :: ((f["p"]*(f["is_core"]-min(max((f["is_core"]-f["pcov_rank"]),math.sqrt(abs((f["slack"]-f["elapsed"])))),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f
+03:39:50 evolved gen 25 evals 934: best 1.263 p95 1.021 :: ((f["p"]*(f["is_core"]-min(max(((-1.273)*f["p"]),math.sqrt(abs((f["slack"]-f["elapsed"])))),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:40:02 evolved gen 26 evals 976: best 1.263 p95 1.021 :: ((f["p"]*(f["is_core"]-min(max(((-1.273)*f["p"]),math.sqrt(abs((f["slack"]-f["elapsed"])))),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:40:15 evolved gen 27 evals 1016: best 1.259 p95 1.021 :: ((f["p"]*(f["is_core"]-min(max((-1.273),math.sqrt(abs((f["slack"]-f["elapsed"])))),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:40:28 evolved gen 28 evals 1058: best 1.256 p95 1.021 :: ((f["p"]*(f["is_core"]-min(max((f["is_core"]*f["p"]),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:40:37 evolved gen 29 evals 1092: best 1.256 p95 1.021 :: ((f["p"]*(f["is_core"]-min(max((f["is_core"]*f["p"]),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:40:46 evolved gen 30 evals 1128: best 1.241 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["is_core"]*(0.464/(f["pcov_rank"] if abs(f["pcov_rank"])>1e-6 else 1e-6))),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 
+03:40:55 evolved gen 31 evals 1165: best 1.241 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["is_core"]*(0.464/(f["pcov_rank"] if abs(f["pcov_rank"])>1e-6 else 1e-6))),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 
+03:41:06 evolved gen 32 evals 1205: best 1.236 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["ent"]*0.464),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:41:16 evolved gen 33 evals 1240: best 1.236 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["ent"]*0.464),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:41:26 evolved gen 34 evals 1276: best 1.236 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["ent"]*0.464),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:41:35 evolved gen 35 evals 1312: best 1.236 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["ent"]*0.464),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:41:50 evolved gen 36 evals 1351: best 1.236 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["ent"]*0.464),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:42:06 evolved gen 37 evals 1386: best 1.236 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["ent"]*0.464),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:42:19 evolved gen 38 evals 1422: best 1.236 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["ent"]*0.464),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:42:32 evolved gen 39 evals 1458: best 1.236 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["ent"]*0.464),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:42:41 evolved gen 40 evals 1485: best 1.236 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["ent"]*0.464),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:42:51 evolved gen 41 evals 1520: best 1.236 p95 1.003 :: ((f["p"]*(f["is_core"]-min(max((f["ent"]*0.464),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:43:31 random 100/1500: best 1.762
+03:44:17 random 200/1500: best 1.762
+03:45:02 random 300/1500: best 1.737
+03:45:51 random 400/1500: best 1.737
+03:46:26 random 500/1500: best 1.737
+03:47:11 random 600/1500: best 1.737
+03:48:01 random 700/1500: best 1.737
+03:48:52 random 800/1500: best 1.737
+03:49:30 random 900/1500: best 1.737
+03:50:19 random 1000/1500: best 1.737
+03:51:01 random 1100/1500: best 1.737
+03:51:40 random 1200/1500: best 1.737
+03:52:25 random 1300/1500: best 1.737
+03:53:01 random 1400/1500: best 1.596
+03:54:02 random 1500/1500: best 1.596
+03:54:06 LOCKED evolved dev p95 1.293 :: ((f["p"]*(f["is_core"]-min(max((f["p"]*f["slack"]),f["cost"]),(f["share"]/(f["p"] if abs(f["p"])>1e-6 else 1e-6)))))+f["p"])
+03:54:06 random control dev p95 1.484; best baseline on dev: B1_topk p95 1.813

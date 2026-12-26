@@ -1,0 +1,13 @@
+{
+ "inputs": 52097,
+ "from_simulator_traces": 2097,
+ "random": 50000,
+ "disagreements_real_code": 0,
+ "mutants": {
+  "B1 start each sentence when rendered, ignoring the one still playing": 48117,
+  "B2 forget earlier gaps (dead = instead of dead +=)": 38919,
+  "B3 advance the clock from the planned time, not the actual start": 3239,
+  "B4 off by one: pair each sentence with the next one's ready time": 18793
+ },
+ "pass": true
+}

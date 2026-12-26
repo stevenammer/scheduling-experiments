@@ -1,0 +1,33 @@
+"""Study 4 test 2: real N100, real Piper, C6 settings (6 calls, 3 workers), seeds 5500-5511, interleaved."""
+import json, multiprocessing as mp, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+for p in ("..", "../study2", "../study3"):
+    sys.path.insert(0, os.path.join(HERE, p))
+import sim3, policies2 as P2, rt_harness as R
+
+
+def main():
+    out = os.path.join(HERE, "results/real_arm.json")
+    pols = {"whole_replies": P2.top_k(6), "first_sentence_only": P2.first_sentence_only(0.0)}
+    W = 3
+    inqs, outq = [mp.Queue() for _ in range(W)], mp.Queue()
+    for q in inqs:
+        mp.Process(target=R.worker, args=(q, outq), daemon=True).start()
+    for _ in range(W):
+        assert outq.get()[0] == "ready"
+    rows = []
+    for s in range(5500, 5512):
+        ep = sim3.make_episode(s, 6)
+        for name, fn in pols.items():
+            load = os.getloadavg()[0]
+            r, renders, wall = R.run_episode(ep, fn, inqs, outq)
+            rows.append({"seed": s, "policy": name, "lat": r.latencies, "dead": r.dead_air, "rendered_real_s": r.rendered,
+                         "wall_s": wall, "load": load})
+            print(s, name, round(sorted(r.latencies)[int(0.95 * (len(r.latencies) - 1))], 3), "wall", round(wall), flush=True)
+            json.dump({"family": "C6", "rows": rows}, open(out, "w"))
+    for q in inqs:
+        q.put(None)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,26 @@
+{
+ "families": {
+  "T1": {
+   "seeds": [
+    9000,
+    9099
+   ],
+   "sha256": "71b8c3b12e1a8ae14b7d643238103f79016690e84b3424d2e30e960450cfda63"
+  },
+  "T2": {
+   "seeds": [
+    9000,
+    9099
+   ],
+   "sha256": "64c73dfd0e0c7e47bd303493ac3e8b32d97c68e0c7b601f7bfb6ff639b95707c"
+  },
+  "T3": {
+   "seeds": [
+    9000,
+    9099
+   ],
+   "sha256": "53009c786c7e5c9f50385eba8c925d97c6c5d205bcb5320e924b9d4d3a8d2d1c"
+  }
+ },
+ "note": "Sealed before any policy search. Episodes are generated from these seeds by sim.py at the commit that adds this file; the hash covers every turn's hidden act, length, decoy and the graphs."
+}

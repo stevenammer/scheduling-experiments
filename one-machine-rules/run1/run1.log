@@ -1,0 +1,29 @@
+uniform 0 calls 128 wall 0.08 cpu 0.08
+uniform 1 calls 128 wall 0.08 cpu 0.08
+uniform 2 calls 128 wall 0.08 cpu 0.08
+uniform 3 calls 128 wall 0.08 cpu 0.08
+uniform 4 calls 128 wall 0.08 cpu 0.08
+greedy 0 calls 128 wall 0.08 cpu 0.08
+greedy 1 calls 128 wall 0.08 cpu 0.08
+greedy 2 calls 128 wall 0.08 cpu 0.08
+greedy 3 calls 128 wall 0.08 cpu 0.08
+greedy 4 calls 128 wall 0.08 cpu 0.08
+archive 0 calls 128 wall 0.08 cpu 0.08
+archive 1 calls 128 wall 0.08 cpu 0.08
+archive 2 calls 128 wall 0.08 cpu 0.08
+archive 3 calls 128 wall 0.08 cpu 0.08
+archive 4 calls 128 wall 0.09 cpu 0.09
+source b9a4544a820690fd15fc37d0c85ef1f0a54e7e656f31e14c2ebaeabf6307f4c0 rules 6d9b28c69b9960dd247068c90cc791d35dc55d163d39bee0e3f1013309f18fd0 nonce 2879426516534505853
+uniform  mean 0.2317 worst 1.989 hit 107/240 invalid 0 over50ms 0 med_ms 0.023
+greedy   mean 258.3504 worst 7195.000 hit 46/240 invalid 0 over50ms 0 med_ms 0.024
+archive  mean 0.1871 worst 1.300 hit 116/240 invalid 0 over50ms 0 med_ms 0.023
+vns45    mean 0.0000 worst 0.000 hit 48/48 invalid 0 over50ms 0 med_ms 12.508
+edd      mean 0.7232 worst 3.862 hit 16/48 invalid 0 over50ms 0 med_ms 0.008
+archive vs uniform: absolute gain 0.0446 CI95 [0.0110,0.0781] relative 19.2%
+archive vs greedy: absolute gain 258.1633 CI95 [97.7733,474.5336] relative 99.9%
+tight {'uniform': 0.6436, 'greedy': 1.0821, 'archive': 0.5065}
+loose {'uniform': 0.0333, 'greedy': 671.5036, 'archive': 0.0667}
+mixed {'uniform': 0.074, 'greedy': 360.161, 'archive': 0.0657}
+tie {'uniform': 0.1758, 'greedy': 0.6549, 'archive': 0.1096}
+exact DP ms median 1.03 max 6.45 over50ms 0
+peak_rss_kb 18432

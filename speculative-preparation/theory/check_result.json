@@ -1,0 +1,93 @@
+{
+ "K": 5,
+ "V": 4,
+ "results": {
+  "T1 D = max(0, max_j (R_j - P_j))": {
+   "held": true,
+   "cases": 2034500,
+   "counterexample": null
+  },
+  "C2 no stall iff every prefix R_j <= P_j": {
+   "held": true,
+   "cases": 2034500,
+   "counterexample": null
+  },
+  "M1 never stalls": {
+   "held": false,
+   "cases": 2034500,
+   "counterexample": {
+    "r_2..r_k": [
+     1
+    ],
+    "p_1..p_k": [
+     0,
+     0
+    ],
+    "dead_air": 1
+   }
+  },
+  "M2 no stall iff r_j <= p_{j-1} for every j": {
+   "held": false,
+   "cases": 2034500,
+   "counterexample": {
+    "r_2..r_k": [
+     0,
+     1
+    ],
+    "p_1..p_k": [
+     1,
+     0,
+     0
+    ],
+    "dead_air": 0
+   }
+  },
+  "M3 no stall iff total r <= total p ahead": {
+   "held": false,
+   "cases": 2034500,
+   "counterexample": {
+    "r_2..r_k": [
+     1,
+     0
+    ],
+    "p_1..p_k": [
+     0,
+     1,
+     0
+    ],
+    "dead_air": 1
+   }
+  },
+  "M4 D = max_j (R_j - P_j) (no floor at 0)": {
+   "held": false,
+   "cases": 2034500,
+   "counterexample": {
+    "r_2..r_k": [
+     0
+    ],
+    "p_1..p_k": [
+     1,
+     0
+    ],
+    "dead_air": 0
+   }
+  },
+  "M5 D = sum_j max(0, R_j - P_j)": {
+   "held": false,
+   "cases": 2034500,
+   "counterexample": {
+    "r_2..r_k": [
+     1,
+     0
+    ],
+    "p_1..p_k": [
+     0,
+     0,
+     0
+    ],
+    "dead_air": 1
+   }
+  }
+ },
+ "pass": true
+}

@@ -1,0 +1,20 @@
+{
+ "solo": {
+  "replies": 30,
+  "stall_free": 30,
+  "slack_min_s": 0.19555728749046852,
+  "slack_median_s": 1.3972278717515068
+ },
+ "2 at once": {
+  "replies": 30,
+  "stall_free": 30,
+  "slack_min_s": 0.21727358049736312,
+  "slack_median_s": 1.4583566479577024
+ },
+ "3 at once": {
+  "replies": 30,
+  "stall_free": 28,
+  "slack_min_s": -0.7411776606245768,
+  "slack_median_s": 0.9436618465575488
+ }
+}

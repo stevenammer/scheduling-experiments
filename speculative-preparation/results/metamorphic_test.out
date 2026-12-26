@@ -1,0 +1,66 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_time_scaling_doubles_every_latency ____________________
+
+    def test_time_scaling_doubles_every_latency():
+        for seed in (9101, 9102, 9103):
+            for pol in (P2.reactive(), P2.top_k(9), P2.first_sentence_only(0.06)):
+                ep = sim7.make_episode(seed, 6)
+                sim5.SOLO = dict(BASE_SOLO); a = run(copy.deepcopy(ep), pol, 0.05)
+                b = run(scaled_episode(ep, 2), pol, 0.10)
+                sim5.SOLO = dict(BASE_SOLO)
+                assert len(a.latencies) == len(b.latencies)
+                for x, y in zip(a.latencies, b.latencies):
+>                   assert abs(2 * x - y) < 1e-6, (seed, x, y)
+E                   AssertionError: (9101, 0.5340589569160983, 1.0448979591836718)
+E                   assert 0.023219954648524777 < 1e-06
+E                    +  where 0.023219954648524777 = abs(((2 * 0.5340589569160983) - 1.0448979591836718))
+
+sim_metamorphic_test.py:42: AssertionError
+__________________ test_counterexamples_stay_counterexamples ___________________
+
+    def test_counterexamples_stay_counterexamples():
+>       sys.path.insert(0, os.path.join(HERE, "theory")); import check
+                                                          ^^^^^^^^^^^^
+
+sim_metamorphic_test.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """Bounded exhaustive check of THEOREM.md: Theorem 1 and Corollary 2 must hold on every integer timing in the grid;
+    each mutation must be refuted by a concrete counterexample. Integers stand for milliseconds (or any unit)."""
+    import itertools, json, sys
+    
+    def simulate(r, p):
+        """Direct playback semantics. r[0] is unused (sentence 1 is ready at 0); p[i] is sentence i+1's play time."""
+        k = len(p); R = 0; S_prev = 0
+        for j in range(1, k):
+            R += r[j]
+            S = max(S_prev + p[j - 1], R)
+            S_prev = S
+        P_k = sum(p[:-1])
+        return S_prev - P_k if k > 1 else 0          # dead air
+    
+    def prefix_terms(r, p):
+        return [sum(r[1:j + 1]) - sum(p[:j]) for j in range(1, len(p))]
+    
+    claims = {
+        "T1 D = max(0, max_j (R_j - P_j))": lambda r, p, D: D == max([0] + prefix_terms(r, p)),
+        "C2 no stall iff every prefix R_j <= P_j": lambda r, p, D: (D == 0) == all(t <= 0 for t in prefix_terms(r, p)),
+    }
+    mutations = {
+        "M1 never stalls": lambda r, p, D: D == 0,
+        "M2 no stall iff r_j <= p_{j-1} for every j": lambda r, p, D: (D == 0) == all(r[j] <= p[j - 1] for j in range(1, len(p))),
+        "M3 no stall iff total r <= total p ahead": lambda r, p, D: (D == 0) == (sum(r[1:]) <= sum(p[:-1])),
+        "M4 D = max_j (R_j - P_j) (no floor at 0)": lambda r, p, D: D == max(prefix_terms(r, p)) if len(p) > 1 else True,
+        "M5 D = sum_j max(0, R_j - P_j)": lambda r, p, D: D == sum(max(0, t) for t in prefix_terms(r, p)),
+    }
+>   K, V = int(sys.argv[1]) if len(sys.argv) > 1 else 5, int(sys.argv[2]) if len(sys.argv) > 2 else 4
+           ^^^^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: '-q'
+
+theory/check.py:29: ValueError
+=========================== short test summary info ============================
+FAILED sim_metamorphic_test.py::test_time_scaling_doubles_every_latency - Ass...
+FAILED sim_metamorphic_test.py::test_counterexamples_stay_counterexamples - V...
+2 failed in 1.70s
+exit 1
