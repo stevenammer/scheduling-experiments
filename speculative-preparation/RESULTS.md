@@ -28,6 +28,8 @@ Against the best hand-written baseline ("prepare everything, most likely first")
 
 Never measurably slower, always cheaper, and much faster when early words mislead.
 
+Update, December 29, 2026: These are simulator results. The later [claim map](CLAIM_MAP.md) reports that the shared-CPU claim was not established on real hardware.
+
 ## Honest limits
 
 - It's an old engineering idea (pipeline the rest of a reply while the first part plays) applied to speculation, rediscovered by the search, now measured. Not a new theorem.

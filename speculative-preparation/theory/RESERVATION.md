@@ -41,6 +41,8 @@ extra wait than first-sentence-only alone at 10 and 12 calls on the real N100, w
 starts drops. If interference isn't the mechanism, R(1) will cost latency (less speculation) without reducing blowups,
 and the hypothesis is refuted.
 
+Update, December 29, 2026: [Study 9](https://github.com/stevenammer/voice-agent-reserve-study/blob/main/study9/CONTINUATION.md) tested the reserve on real hardware. The mechanism gate passed, but caller wait did not improve. The [Lean model](RESERVATION_LEAN.md) proves the reservation invariant and a bound on defined speculative delay, with stated limits.
+
 ## Status
 
 | Claim | Status |

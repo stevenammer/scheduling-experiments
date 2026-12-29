@@ -19,6 +19,8 @@ proved < independently checked < field-validated).
 | C4a | A speculative render delays a waiting reply by at most one render; with rule R(m), at most W-m workers ever run speculation | **Stated**; Lean proofs queued (Codex, Nov 29) | theory/RESERVATION.md |
 | C5 | The simulator respects basic laws (time scaling, call relabeling, oracle bound, no peeking) so its comparisons mean something | **Tested** by harness tests; metamorphic suite added Nov 28 (sim_metamorphic_test.py), results pending | test_sim*.py, sim_metamorphic_test.py |
 
+Update, December 29, 2026: The [reservation model](theory/RESERVATION_LEAN.md) proves the invariant and a bound on defined speculative delay. It does not model fairness among needed jobs. The [metamorphic output](results/metamorphic_test.out) records two failures; no passing rerun is shown here.
+
 **Not claimed:** anything about real phone calls, real callers, network or speech-recognition time (latency starts
 at a perfect end of turn), other CPUs, other voices, or a new theorem of mathematics. The predictor is synthetic.
 
